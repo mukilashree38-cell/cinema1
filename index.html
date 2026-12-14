@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CineWorld - Discover Your Stories</title>
+    <link rel="stylesheet" href="style.css.css">
+</head>
+<body>
+
+    <!-- Choose Movies or Series -->
+    <section id="typePage" class="welcome-page">
+        <div class="welcome-box">
+            <p class="eyebrow">WELCOME TO</p>
+            <h1>CineWorld</h1>
+            <h2>What would you like to explore?</h2>
+
+            <div class="choice-buttons">
+                <button onclick="chooseType('movie')">🎬 Movies</button>
+                <button onclick="chooseType('tv')">📺 Series</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Language Selection -->
+    <section id="languagePage" class="welcome-page hidden">
+        <div class="welcome-box">
+            <h1>CineWorld</h1>
+            <h2>Choose Your Language</h2>
+            <p>Select the language for your collection.</p>
+
+            <select id="language">
+                <option value="">Select Language</option>
+                <option value="ta">Tamil</option>
+                <option value="en">English</option>
+                <option value="hi">Hindi</option>
+                <option value="ko">Korean</option>
+                <option value="zh">Chinese</option>
+            </select>
+
+            <button onclick="continueToEra()">Continue</button>
+        </div>
+    </section>
+
+    <!-- Era Selection -->
+    <section id="eraPage" class="welcome-page hidden">
+        <div class="welcome-box">
+            <h1>Choose Your Era</h1>
+            <p>Pick a time period to explore.</p>
+
+            <div class="choice-buttons era-buttons">
+                <button onclick="selectEra('80s')">80s</button>
+                <button onclick="selectEra('90s')">90s</button>
+                <button onclick="selectEra('2K')">2K</button>
+                <button onclick="selectEra('Gen Z')">Gen Z</button>
+                <button onclick="selectEra('All')">All Years</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Website -->
+    <main id="homePage" class="hidden">
+
+        <!-- Navigation -->
+        <header class="navbar">
+            <a class="logo" href="#"
+               onclick="showSection('homeSection'); return false;">
+                CineWorld
+            </a>
+
+            <nav>
+                <a href="#" onclick="showSection('homeSection'); return false;">Home</a>
+                <a href="#" onclick="showSection('browseSection'); return false;">Browse</a>
+                <a href="#" onclick="showSection('watchlistSection'); return false;">Watchlist</a>
+                <a href="#" onclick="showSection('compareSection'); return false;">Compare</a>
+                <a href="#" onclick="showSection('aboutSection'); return false;">About</a>
+            </nav>
+
+            <button class="small-button" onclick="backToStart()">Change</button>
+        </header>
+
+        <!-- Home Banner and Search -->
+        <section id="homeSection" class="hero-section">
+            <div class="hero-content">
+                <p class="eyebrow">YOUR ENTERTAINMENT DESTINATION</p>
+
+                <h1 id="heroTitle">Discover Movies. Feel Every Story.</h1>
+
+                <p id="heroDescription">
+                    Your next favourite story is waiting for you.
+                </p>
+
+                <div class="search-row">
+                    <input id="searchInput" type="text"
+                           placeholder="Search movies or series...">
+
+                    <button onclick="searchTitles()">Search</button>
+                    <button class="secondary-button" onclick="clearSearch()">Clear</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- A-Z -->
+        <section class="page-section">
+            <h2>Browse A–Z</h2>
+            <p class="muted">Choose a letter to find titles beginning with it.</p>
+            <div id="alphabetButtons" class="alphabet-list"></div>
+        </section>
+
+        <!-- Main Collection -->
+        <section id="browseSection" class="page-section">
+            <div class="section-heading">
+                <div>
+                    <h2 id="browseHeading">Explore Movies</h2>
+                    <p class="muted">Discover something new today.</p>
+                </div>
+
+                <button class="secondary-button" onclick="loadMainCollection()">
+                    Show All
+                </button>
+            </div>
+
+            <div class="filter-row">
+                <select id="sortSelect" onchange="changeSort()">
+                    <option value="popularity.desc">Most Popular</option>
+                    <option value="vote_average.desc">Top Rated</option>
+                    <option value="primary_release_date.desc">Newest First</option>
+                    <option value="primary_release_date.asc">Oldest First</option>
+                </select>
+            </div>
+
+            <div id="movieContainer" class="movie-container"></div>
+
+            <button id="loadMoreButton" class="load-more"
+                    onclick="loadMoreTitles()">
+                Load More
+            </button>
+        </section>
+
+        <!-- Trending -->
+        <section class="page-section">
+            <h2>Trending Now</h2>
+            <div id="trendingContainer" class="movie-container"></div>
+        </section>
+
+        <!-- Top Rated -->
+        <section class="page-section">
+            <h2>Top Rated</h2>
+            <div id="topRatedContainer" class="movie-container"></div>
+        </section>
+
+        <!-- Recently Viewed -->
+        <section class="page-section">
+            <h2>Recently Viewed</h2>
+            <div id="recentContainer" class="movie-container"></div>
+        </section>
+
+        <!-- Watchlist -->
+        <section id="watchlistSection" class="page-section">
+            <h2>My Watchlist</h2>
+            <div id="watchlistContainer" class="movie-container"></div>
+        </section>
+
+        <!-- Compare -->
+        <section id="compareSection" class="page-section">
+            <h2>Compare Two Titles</h2>
+            <p class="muted">Choose two titles from the current collection.</p>
+
+            <div class="compare-row">
+                <select id="compareOne">
+                    <option value="">Select first title</option>
+                </select>
+
+                <select id="compareTwo">
+                    <option value="">Select second title</option>
+                </select>
+
+                <button onclick="compareTitles()">Compare</button>
+            </div>
+
+            <div id="compareResult"></div>
+        </section>
+
+        <!-- Actor Search -->
+        <section class="page-section">
+            <h2>Find Movies by Actor</h2>
+
+            <div class="search-row actor-search">
+                <input id="actorInput" type="text"
+                       placeholder="Enter actor name...">
+
+                <button onclick="searchActor()">Search Actor</button>
+            </div>
+
+            <div id="actorResults" class="movie-container"></div>
+        </section>
+
+        <!-- Mood Recommendations -->
+        <section class="page-section">
+            <h2>Find by Mood</h2>
+
+            <div class="search-row">
+                <select id="moodSelect">
+                    <option value="">Choose your mood</option>
+                    <option value="35">Comedy / Feel Good</option>
+                    <option value="10749">Romance</option>
+                    <option value="878">Science Fiction</option>
+                    <option value="28">Action</option>
+                    <option value="53">Thriller</option>
+                    <option value="14">Fantasy</option>
+                    <option value="16">Animation</option>
+                </select>
+
+                <button onclick="getMoodRecommendations()">Recommend</button>
+                <button class="secondary-button" onclick="surpriseMe()">
+                    Surprise Me
+                </button>
+            </div>
+
+            <div id="moodResults" class="movie-container"></div>
+        </section>
+
+        <!-- Upcoming -->
+        <section class="page-section">
+            <h2>Upcoming</h2>
+            <div id="upcomingContainer" class="movie-container"></div>
+        </section>
+
+        <!-- Details -->
+        <section id="detailsSection" class="page-section hidden">
+            <button class="secondary-button" onclick="closeDetails()">
+                ← Back
+            </button>
+
+            <div id="detailsContainer"></div>
+        </section>
+
+        <!-- About -->
+        <section id="aboutSection" class="page-section">
+            <h2>About CineWorld</h2>
+
+            <p>
+                CineWorld is a movie and series discovery website.
+                Explore stories by language, era, rating, popularity and mood.
+            </p>
+
+            <p class="muted">
+                Movie information and posters are provided by The Movie Database (TMDB).
+            </p>
+        </section>
+
+        <footer>
+            <p>Made for movie and series lovers · CineWorld</p>
+        </footer>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
